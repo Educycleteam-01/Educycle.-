@@ -1,0 +1,29 @@
+{
+  "name": "educycle",
+  "version": "1.0.0",
+  "description": "Book recycling platform for affordable education",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "client": {
+    "js": {
+      "app": {
+        "showLoading": "function(show) { const loadingEl = document.getElementById('loading-overlay'); if (loadingEl) { loadingEl.style.display = show ? 'flex' : 'none'; } }",
+        "validateBookUpload": "function(form) { const title = form.elements.title?.value?.trim(); const price = parseFloat(form.elements.originalPrice?.value); if (!title || title.length < 3) { alert('Please enter a valid book title (at least 3 characters)'); return false; } if (isNaN(price) || price <= 0) { alert('Please enter a valid original price'); return false; } return true; }",
+        "sanitizeInput": "function(str) { if (!str) return ''; return str.replace(/[<>]/g, ''); }",
+        "validateImage": "function(file) { const maxSize = 5 * 1024 * 1024; const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']; if (!allowedTypes.includes(file.type)) { alert('Please upload a valid image (JPEG, PNG, or WebP)'); return false; } if (file.size > maxSize) { alert('Image must be smaller than 5MB'); return false; } return true; }",
+        "persistData": "function(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { console.warn(`Failed to save ${key} to storage:`, e); return false; } }"
+      }
+    }
+  },
+  "html": {
+    "body": {
+      "loadingOverlay": "<div id=\"loading-overlay\" class=\"fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50\">\n    <div class=\"bg-white p-4 rounded-lg shadow-lg\">\n        <div class=\"animate-spin rounded-full h-8 w-8 border-b-2 border-green-500\"></div>\n        <p class=\"mt-2 text-sm text-gray-600\">Processing...</p>\n    </div>\n</div>"
+    }
+  }
+}

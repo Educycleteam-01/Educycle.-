@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educycle - Recycle Books for Affordable Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        /* Smooth transitions */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-blue-50 min-h-screen font-sans">
+
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <span class="text-4xl">♻️</span>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-green-600">Educycle</h1>
+                </div>
+                <nav class="flex items-center space-x-2 sm:space-x-4">
+                    <button class="nav-link text-gray-700 hover:text-green-600 px-2 sm:px-3 py-2 rounded-lg hover:bg-green-50 transition font-medium" onclick="showSection('home')">Home</button>
+                    <button class="nav-link text-gray-700 hover:text-green-600 px-2 sm:px-3 py-2 rounded-lg hover:bg-green-50 transition font-medium" onclick="showSection('purchase')">Browse</button>
+                    <button class="nav-link text-gray-700 hover:text-green-600 px-2 sm:px-3 py-2 rounded-lg hover:bg-green-50 transition font-medium" onclick="showSection('about')">About</button>
+                    <button class="nav-link text-gray-700 hover:text-green-600 px-2 sm:px-3 py-2 rounded-lg hover:bg-green-50 transition font-medium" onclick="showSection('contact')">Contact</button>
+                    <div id="user-status-container"></div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        
+        <!-- HOME SECTION -->
+        <section id="home" class="content-section active">
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Welcome Content -->
+                <div class="flex flex-col justify-center space-y-6">
+                    <div>
+                        <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-4 leading-tight">
+                            Recycle Knowledge, <span class="text-green-600">Make Education Affordable</span>
+                        </h2>
+                        <p class="text-lg sm:text-xl text-gray-600 leading-relaxed">
+                            Buy and sell used academic books at 50% off! Join our community of students making education accessible for everyone.
+                        </p>
+                    </div>
+                    
+                    <!-- Logged-in Options (Hidden initially) -->
+                    <div id="logged-in-options" class="hidden space-y-4">
+                        <button class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition duration-300 transform hover:scale-105" onclick="showSection('donor')">
+                            📚 Become a Donor/Reseller
+                        </button>
+                        <button class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition duration-300 transform hover:scale-105" onclick="showSection('purchase')">
+                            🛍️ Browse Available Books
+                        </button>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600" id="books-count">0</div>
+                            <div class="text-sm text-gray-600">Books Listed</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">50%</div>
+                            <div class="text-sm text-gray-600">Price Discount</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600" id="users-count">0</div>
+                            <div class="text-sm text-gray-600">Happy Users</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auth Card (Login/Signup) -->
+                <div id="auth-column" class="bg-white p-6 sm:p-8 rounded-2xl shadow-2xl border border-gray-100">
+                    <div class="text-center mb-6">
+                        <div class="text-5xl mb-3">🎓</div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-gray-800">Get Started</h3>
+                        <p class="text-gray-500 mt-2">Sign in to buy or sell books</p>
+                    </div>
+                    
+                    <form id="sign-in-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                            <input type="text" id="name-input" placeholder="Enter your full name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email-input" placeholder="your.email@example.com" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <input type="password" id="password-input" placeholder="Create a password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition" required>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-3 rounded-lg transition duration-300 shadow-lg transform hover:scale-105">
+                            Sign In / Create Account
+                        </button>
+                    </form>
+                    <p class="text-sm text-center text-gray-500 mt-4">
+                        🔒 Your account is created automatically upon first login
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DONOR/RESELLER SECTION -->
+        <section id="donor" class="content-section fade-in">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">📚 List Your Book</h2>
+                    <p class="text-lg text-gray-600">Help other students by selling your used books</p>
+                </div>
+                
+                <form id="book-upload-form" class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl space-y-5">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Standard/Grade *</label>
+                        <input type="text" id="book-standard" placeholder="e.g., 10th Grade, B.Tech Year 2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Subject *</label>
+                        <input type="text" id="book-subject" placeholder="e.g., Physics, History, Mathematics" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Book Title *</label>
+                        <input type="text" id="book-title" placeholder="e.g., NCERT Science Textbook Part 1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Original Price (₹) *</label>
+                        <input type="number" id="original-price" placeholder="500" min="1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                        <p class="text-sm text-gray-500 mt-1">💡 Books will be sold at 50% of this price</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Condition (1-5) *</label>
+                        <select id="book-condition" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                            <option value="">Select condition</option>
+                            <option value="5">5 - Like New (Excellent)</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="3">3 - Good</option>
+                            <option value="2">2 - Fair (Some wear)</option>
+                            <option value="1">1 - Poor (Heavy wear)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Book Photo</label>
+                        <input type="file" id="book-photo" accept="image/*" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <p class="text-sm text-gray-500 mt-1">📸 Optional: Upload a clear photo of the book</p>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-4 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+                        📤 Upload Book
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- PURCHASE SECTION -->
+        <section id="purchase" class="content-section fade-in">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">🛍️ Available Books</h2>
+                <p class="text-lg text-gray-600">All books are offered at 50% off the original price!</p>
+            </div>
+            
+            <div id="book-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Books will be dynamically loaded here -->
+            </div>
+            
+            <div id="no-books-message" class="text-center py-16 hidden">
+                <div class="text-6xl mb-4">📚</div>
+                <h3 class="text-2xl font-bold text-gray-700 mb-2">No Books Available Yet</h3>
+                <p class="text-gray-500">Be the first to list a book!</p>
+            </div>
+        </section>
+
+        <!-- ORDER SECTION -->
+        <section id="order" class="content-section fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">🛒 Your Order</h2>
+                    <p class="text-lg text-gray-600">Review and confirm your book selection</p>
+                </div>
+                
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl">
+                    <div id="cart-items" class="space-y-4 mb-6 min-h-[200px]">
+                        <div class="text-center py-12 text-gray-500">
+                            <div class="text-5xl mb-3">🛒</div>
+                            <p>Your cart is empty. Browse books to get started!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-6 space-y-4">
+                        <div class="flex justify-between items-center text-xl font-bold">
+                            <span class="text-gray-700">Total Amount:</span>
+                            <span id="total-price" class="text-3xl text-green-600">₹0</span>
+                        </div>
+                        <p class="text-sm text-gray-500 text-center">
+                            💰 All books are priced at 50% of their original price
+                        </p>
+                        <button id="place-order-btn" class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-4 rounded-lg shadow-lg transition duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed transform hover:scale-105" disabled>
+                            ✅ Confirm Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="content-section fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">💡 About Educycle</h2>
+                    <p class="text-lg text-gray-600">Our Mission to Make Education Affordable</p>
+                </div>
+                
+                <div class="bg-white p-8 sm:p-12 rounded-2xl shadow-xl space-y-6">
+                    <div class="text-center mb-8">
+                        <div class="text-7xl mb-4">♻️</div>
+                    </div>
+                    
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        <strong>Educycle</strong> is a platform dedicated to making education more accessible and affordable for everyone. We believe that knowledge should be recycled, not wasted.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 my-8">
+                        <div class="bg-green-50 p-6 rounded-xl">
+                            <h3 class="text-xl font-bold text-green-700 mb-3">🎯 Our Mission</h3>
+                            <p class="text-gray-700">To create a sustainable ecosystem where students can buy quality educational books at 50% off and help others by reselling their used books.</p>
+                        </div>
+                        <div class="bg-blue-50 p-6 rounded-xl">
+                            <h3 class="text-xl font-bold text-blue-700 mb-3">🌍 Our Impact</h3>
+                            <p class="text-gray-700">Every book recycled through Educycle helps reduce education costs, promotes sustainability, and builds a community of learners.</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-gray-800 mt-8 mb-4">How It Works</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Create an Account</h4>
+                                <p class="text-gray-600">Sign up with your email to get started</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">List or Browse Books</h4>
+                                <p class="text-gray-600">Upload books you want to sell or browse available books</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Buy at 50% Off</h4>
+                                <p class="text-gray-600">All books are automatically priced at half the original cost</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Complete Your Order</h4>
+                                <p class="text-gray-600">We'll contact you to arrange delivery and payment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="content-section fade-in">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">📧 Contact Us</h2>
+                    <p class="text-lg text-gray-600">We're here to help you!</p>
+                </div>
+                
+                <div class="bg-white p-8 sm:p-12 rounded-2xl shadow-xl text-center space-y-6">
+                    <div class="text-6xl mb-4">💌</div>
+                    <p class="text-xl text-gray-700 mb-6">
+                        Have questions, suggestions, or need support?<br>
+                        We'd love to hear from you!
+                    </p>
+                    <div class="bg-gradient-to-r from-blue-50 to-green-50 p-6 rounded-xl">
+                        <p class="text-sm text-gray-600 mb-2">Email us at:</p>
+                        <a href="mailto:educycleteam1@gmail.com" class="text-2xl sm:text-3xl font-bold text-blue-600 hover:text-blue-800 transition duration-300 break-all">
+                            educycleteam1@gmail.com
+                        </a>
+                    </div>
+                    <p class="text-sm text-gray-500">
+                        We typically respond within 24-48 hours
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-6">
+                <div>
+                    <h3 class="text-xl font-bold mb-3">♻️ Educycle</h3>
+                    <p class="text-gray-400">Recycle books, recycle knowledge</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-3">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><button onclick="showSection('home')" class="hover:text-white transition">Home</button></li>
+                        <li><button onclick="showSection('purchase')" class="hover:text-white transition">Browse Books</button></li>
+                        <li><button onclick="showSection('about')" class="hover:text-white transition">About Us</button></li>
+                        <li><button onclick="showSection('contact')" class="hover:text-white transition">Contact</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-3">Contact</h3>
+                    <p class="text-gray-400">
+                        Email: <a href="mailto:educycleteam1@gmail.com" class="text-green-400 hover:text-green-300">educycleteam1@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-6 text-center text-gray-400">
+                <p>&copy; 2025 Educycle. All rights reserved. Made with 💚 for students</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
